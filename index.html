@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sophia Speaking &amp; Fluency Studio • Lộ Trình Giao Tiếp Phản Xạ (1-on-1)</title>
+  <meta name="description" content="Ứng dụng học giao tiếp tiếng Anh phản xạ cho Sophia: Kết hợp Shadowing theo cụm nhịp, Từ vựng & Cụm từ giao tiếp, Kiến trúc câu, Kể chuyện & Quan điểm, Phản xạ tình huống và Buổi học trực tiếp 1-1 cùng Thầy Mike." />
+
+  <!-- Open Fonts with Full Vietnamese Diacritic Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Open-Source Libraries (Verified CDNs) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-logo" aria-hidden="true">S</div>
+        <div>
+          <div class="brand-title">Sophia Fluency</div>
+          <div class="brand-sub">Studio 1-on-1 • Thầy Mike</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Chức năng học tập">
+        <button class="nav-item active" data-view="roadmap">
+          <i data-lucide="compass"></i>
+          <span>Lộ trình &amp; Tổng quan</span>
+        </button>
+        <button class="nav-item" data-view="shadowing">
+          <i data-lucide="headphones"></i>
+          <span>Shadowing Nhịp điệu</span>
+        </button>
+        <button class="nav-item" data-view="chunks">
+          <i data-lucide="layers"></i>
+          <span>Cụm từ &amp; Từ điển mở</span>
+        </button>
+        <button class="nav-item" data-view="sentences">
+          <i data-lucide="blocks"></i>
+          <span>Kiến trúc câu &amp; Ngữ pháp</span>
+        </button>
+        <button class="nav-item" data-view="speaking">
+          <i data-lucide="mic"></i>
+          <span>Speaking: Kể chuyện &amp; Ý kiến</span>
+        </button>
+        <button class="nav-item" data-view="reflex">
+          <i data-lucide="zap"></i>
+          <span>Phản xạ &amp; Hội thoại 3s</span>
+        </button>
+        <button class="nav-item" data-view="coaching">
+          <i data-lucide="clipboard-check"></i>
+          <span>Sửa lỗi &amp; Buổi học 1-1</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="voice-settings-card">
+          <div class="tiny-label">Giọng đọc mẫu (Web Speech)</div>
+          <div class="segmented-row">
+            <button type="button" class="seg-btn active" id="btn-accent-us" onclick="SophiaApp.setAccent('US')">US English</button>
+            <button type="button" class="seg-btn" id="btn-accent-uk" onclick="SophiaApp.setAccent('UK')">UK English</button>
+          </div>
+        </div>
+        <button type="button" class="btn-rescue-global" onclick="SophiaApp.openRescueDrawer()">
+          <i data-lucide="life-buoy"></i>
+          <span>Bí từ? Cứu nguy ngay (R)</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h1 class="page-heading" id="topbar-title">Lộ trình Giao tiếp Phản xạ cho Sophia</h1>
+            <p class="page-subtitle" id="topbar-subtitle">Kết hợp Shadowing • Chunks • Tư duy cấu trúc • Hội thoại thực tế 1-1</p>
+          </div>
+        </div>
+
+        <div class="topbar-stats">
+          <div class="stat-pill" title="Chuỗi ngày luyện nói liên tục">
+            <i data-lucide="flame"></i>
+            <span id="stat-streak">1 ngày</span>
+          </div>
+          <div class="stat-pill teal" title="Số cụm từ & nâng cấp đã tích lũy">
+            <i data-lucide="bookmark-check"></i>
+            <span id="stat-chunks">0 chunks</span>
+          </div>
+          <div class="stat-pill indigo" title="Điểm thực hành XP">
+            <i data-lucide="sparkles"></i>
+            <span id="stat-xp">40 XP</span>
+          </div>
+          <button type="button" class="btn-ghost-sm" onclick="SophiaStore.exportExcelReport()" title="Xuất báo cáo tiến độ Excel (.xlsx)">
+            <i data-lucide="file-spreadsheet"></i>
+            <span class="hide-sm">Xuất Excel</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area" id="main-content">
+        <!-- Dynamic views render here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Global "Bí từ?" Rescue & Live Dictionary Drawer -->
+  <div class="drawer-backdrop" id="rescue-backdrop" onclick="SophiaApp.closeRescueDrawer()" style="display:none;"></div>
+  <aside class="rescue-drawer" id="rescue-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="badge-coral">Chống đứng hình</span>
+        <h2>Trợ Lý Thoát "Bí Từ" Tức Thì</h2>
+      </div>
+      <button type="button" class="icon-close-btn" onclick="SophiaApp.closeRescueDrawer()" aria-label="Đóng">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-search-box">
+        <label class="tiny-label" for="drawer-quick-lookup">Tra nhanh ý tiếng Việt hoặc từ tiếng Anh (Free Dictionary + Datamuse + MyMemory)</label>
+        <div class="input-row">
+          <input type="text" id="drawer-quick-lookup" placeholder="VD: bí từ, thư giãn, hectic, overwhelm..." onkeydown="if(event.key==='Enter') SophiaApp.runQuickRescueLookup()" />
+          <button type="button" class="btn-primary" onclick="SophiaApp.runQuickRescueLookup()">Tra ngay</button>
+        </div>
+        <div id="drawer-lookup-result" class="drawer-lookup-result"></div>
+      </div>
+
+      <div id="drawer-rescue-phrases"></div>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Data Scripts -->
+  <script src="data/roadmap.js"></script>
+  <script src="data/shadowing.js"></script>
+  <script src="data/topics_chunks.js"></script>
+  <script src="data/sentence_lab.js"></script>
+  <script src="data/speaking_reflex.js"></script>
+
+  <!-- Core Engines -->
+  <script src="js/store.js"></script>
+  <script src="js/speech_engine.js"></script>
+  <script src="js/open_apis.js"></script>
+
+  <!-- 7 Interactive Studios -->
+  <script src="js/ui_roadmap.js"></script>
+  <script src="js/ui_shadowing.js"></script>
+  <script src="js/ui_chunks.js"></script>
+  <script src="js/ui_sentences.js"></script>
+  <script src="js/ui_speaking.js"></script>
+  <script src="js/ui_reflex.js"></script>
+  <script src="js/ui_coaching.js"></script>
+
+  <!-- App Bootstrapper -->
+  <script src="js/app.js"></script>
+</body>
+</html>
