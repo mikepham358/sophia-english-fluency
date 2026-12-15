@@ -3,172 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sophia Speaking &amp; Fluency Studio • Lộ Trình Giao Tiếp Phản Xạ (1-on-1)</title>
-  <meta name="description" content="Ứng dụng học giao tiếp tiếng Anh phản xạ cho Sophia: Kết hợp Shadowing theo cụm nhịp, Từ vựng & Cụm từ giao tiếp, Kiến trúc câu, Kể chuyện & Quan điểm, Phản xạ tình huống và Buổi học trực tiếp 1-1 cùng Thầy Mike." />
+  <title>Collins Speaking A2 • Sophia Fluency Studio</title>
+  <meta name="description" content="Ứng dụng học giao tiếp tiếng Anh theo giáo trình Collins English for Life: Speaking A2 (20 Units, 112 Audio Tracks) tích hợp PDF Viewer bên trái, Shadowing, Từ điển mở & Phòng học 1-1." />
 
-  <!-- Open Fonts with Full Vietnamese Diacritic Support -->
+  <!-- Typography: Full Vietnamese Diacritic Support -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Open-Source Libraries (Verified CDNs) -->
+  <!-- Open-Source Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Left Navigation Rail -->
-    <aside class="sidebar" id="sidebar">
-      <div class="brand-block">
-        <div class="brand-logo" aria-hidden="true">S</div>
-        <div>
-          <div class="brand-title">Sophia Fluency</div>
-          <div class="brand-sub">Studio 1-on-1 • Thầy Mike</div>
-        </div>
+  <!-- Top App Bar -->
+  <header class="app-topbar">
+    <div class="topbar-left">
+      <div class="brand-chip">
+        <span class="brand-dot">C</span>
+        <span class="brand-name">Collins A2</span>
       </div>
 
-      <nav class="nav-menu" aria-label="Chức năng học tập">
-        <button class="nav-item active" data-view="roadmap">
-          <i data-lucide="compass"></i>
-          <span>Lộ trình &amp; Tổng quan</span>
+      <!-- Unit Picker Button -->
+      <div class="unit-picker-wrap">
+        <button type="button" class="unit-picker-btn" id="unit-picker-btn" onclick="SophiaApp.toggleUnitDrawer()">
+          <span class="unit-num-tag" id="hdr-unit-num">Unit 1</span>
+          <span class="unit-name-text" id="hdr-unit-title">Meeting people</span>
+          <i data-lucide="chevron-down"></i>
         </button>
-        <button class="nav-item" data-view="shadowing">
-          <i data-lucide="headphones"></i>
-          <span>Shadowing Nhịp điệu</span>
-        </button>
-        <button class="nav-item" data-view="chunks">
-          <i data-lucide="layers"></i>
-          <span>Cụm từ &amp; Từ điển mở</span>
-        </button>
-        <button class="nav-item" data-view="sentences">
-          <i data-lucide="blocks"></i>
-          <span>Kiến trúc câu &amp; Ngữ pháp</span>
-        </button>
-        <button class="nav-item" data-view="speaking">
-          <i data-lucide="mic"></i>
-          <span>Speaking: Kể chuyện &amp; Ý kiến</span>
-        </button>
-        <button class="nav-item" data-view="reflex">
-          <i data-lucide="zap"></i>
-          <span>Phản xạ &amp; Hội thoại 3s</span>
-        </button>
-        <button class="nav-item" data-view="coaching">
-          <i data-lucide="clipboard-check"></i>
-          <span>Sửa lỗi &amp; Buổi học 1-1</span>
-        </button>
-      </nav>
+      </div>
 
-      <div class="sidebar-footer">
-        <div class="voice-settings-card">
-          <div class="tiny-label">Giọng đọc mẫu (Web Speech)</div>
-          <div class="segmented-row">
-            <button type="button" class="seg-btn active" id="btn-accent-us" onclick="SophiaApp.setAccent('US')">US English</button>
-            <button type="button" class="seg-btn" id="btn-accent-uk" onclick="SophiaApp.setAccent('UK')">UK English</button>
+      <button type="button" class="pdf-toggle-btn active" id="btn-toggle-pdf" onclick="SophiaApp.togglePdfSidebar()" title="Hiện/Ẩn PDF giáo trình bên trái">
+        <i data-lucide="panel-left"></i>
+        <span>PDF Sách</span>
+      </button>
+    </div>
+
+    <!-- Primary Segmented Navigation -->
+    <nav class="top-nav-tabs" aria-label="Chế độ luyện tập">
+      <button type="button" class="top-tab active" data-view="unit">Bài học Unit</button>
+      <button type="button" class="top-tab" data-view="shadowing">Shadowing Audio</button>
+      <button type="button" class="top-tab" data-view="chunks">Cụm từ &amp; Từ điển</button>
+      <button type="button" class="top-tab" data-view="reflex">Phản xạ &amp; Get Speaking</button>
+      <button type="button" class="top-tab" data-view="coaching">Buổi học 1-1</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="metric-chip" title="Số Can-Do đã đạt">
+        <i data-lucide="check-circle-2"></i>
+        <span id="stat-cando">0/82</span>
+      </div>
+      <div class="metric-chip accent" title="Điểm thực hành XP">
+        <i data-lucide="sparkles"></i>
+        <span id="stat-xp">40 XP</span>
+      </div>
+      <button type="button" class="rescue-pill-btn" onclick="SophiaApp.openRescueDrawer()" title="Mở trợ lý khi bí từ (Phím R)">
+        <i data-lucide="life-buoy"></i>
+        <span>Bí từ?</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Popover Curriculum Grid (Top-level so it always floats cleanly above PDF iframe) -->
+  <div class="unit-popover" id="unit-popover" style="display:none;"></div>
+
+  <!-- Split-Screen Workspace: Left PDF Sidebar + Right Learning Canvas -->
+  <div class="split-workspace" id="split-workspace">
+    <!-- Left Sidebar: Google Drive PDF Viewer -->
+    <aside class="pdf-sidebar" id="pdf-sidebar">
+      <div class="pdf-toolbar">
+        <div class="pdf-meta">
+          <i data-lucide="book-open"></i>
+          <div>
+            <div class="pdf-title">Collins Speaking A2</div>
+            <div class="pdf-pages" id="pdf-page-indicator">Trang sách 8–11 • PDF 5–8</div>
           </div>
         </div>
-        <button type="button" class="btn-rescue-global" onclick="SophiaApp.openRescueDrawer()">
-          <i data-lucide="life-buoy"></i>
-          <span>Bí từ? Cứu nguy ngay (R)</span>
-        </button>
+        <div class="pdf-actions">
+          <button type="button" class="mini-btn active" id="pdf-src-drive" onclick="SophiaApp.setPdfSource('drive')" title="Xem qua Google Drive">Drive</button>
+          <button type="button" class="mini-btn" id="pdf-src-local" onclick="SophiaApp.setPdfSource('local')" title="Mở PDF nội bộ &amp; nhảy đúng trang Unit">Trang Unit</button>
+          <button type="button" class="mini-btn active" id="pdf-w-42" onclick="SophiaApp.setPdfWidth(42)">42%</button>
+          <button type="button" class="mini-btn" id="pdf-w-52" onclick="SophiaApp.setPdfWidth(52)">52%</button>
+          <a class="mini-btn" href="https://drive.google.com/file/d/1ytab8y6GUjU7KOK4W_5YX_6ZVn8btHyx/view" target="_blank" rel="noopener" title="Mở PDF trên tab mới">
+            <i data-lucide="external-link"></i>
+          </a>
+          <button type="button" class="mini-btn" onclick="SophiaApp.togglePdfSidebar(false)" title="Thu gọn PDF">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+      <div class="pdf-frame-wrap">
+        <iframe
+          id="collins-pdf-iframe"
+          src="https://drive.google.com/file/d/1ytab8y6GUjU7KOK4W_5YX_6ZVn8btHyx/preview"
+          title="Collins English for Life Speaking A2 PDF"
+          allow="autoplay"
+        ></iframe>
       </div>
     </aside>
 
-    <!-- Main Content Workspace -->
-    <div class="main-wrap">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">
-            <i data-lucide="menu"></i>
-          </button>
-          <div>
-            <h1 class="page-heading" id="topbar-title">Lộ trình Giao tiếp Phản xạ cho Sophia</h1>
-            <p class="page-subtitle" id="topbar-subtitle">Kết hợp Shadowing • Chunks • Tư duy cấu trúc • Hội thoại thực tế 1-1</p>
-          </div>
-        </div>
+    <!-- Draggable Split Resizer -->
+    <div class="split-resizer" id="split-resizer" title="Kéo để thay đổi độ rộng PDF"></div>
 
-        <div class="topbar-stats">
-          <div class="stat-pill" title="Chuỗi ngày luyện nói liên tục">
-            <i data-lucide="flame"></i>
-            <span id="stat-streak">1 ngày</span>
-          </div>
-          <div class="stat-pill teal" title="Số cụm từ & nâng cấp đã tích lũy">
-            <i data-lucide="bookmark-check"></i>
-            <span id="stat-chunks">0 chunks</span>
-          </div>
-          <div class="stat-pill indigo" title="Điểm thực hành XP">
-            <i data-lucide="sparkles"></i>
-            <span id="stat-xp">40 XP</span>
-          </div>
-          <button type="button" class="btn-ghost-sm" onclick="SophiaStore.exportExcelReport()" title="Xuất báo cáo tiến độ Excel (.xlsx)">
-            <i data-lucide="file-spreadsheet"></i>
-            <span class="hide-sm">Xuất Excel</span>
-          </button>
-        </div>
-      </header>
+    <!-- Right Learning Canvas -->
+    <main class="learning-canvas" id="main-content">
+      <!-- Dynamic view renders here -->
+    </main>
+  </div>
 
-      <main class="content-area" id="main-content">
-        <!-- Dynamic views render here -->
-      </main>
+  <!-- Global Sticky Audio Player Bar (Collins MP3 Tracks 001–112) -->
+  <div class="audio-dock" id="audio-dock" style="display:none;">
+    <div class="audio-dock-info">
+      <span class="audio-badge" id="dock-track-label">Track 001</span>
+      <span class="audio-title" id="dock-track-title">Conversations</span>
+    </div>
+    <div class="audio-dock-controls">
+      <button type="button" class="dock-btn" onclick="SophiaSpeech.seekTrack(-3)" title="Tua lùi 3s">-3s</button>
+      <button type="button" class="dock-play-btn" id="dock-play-btn" onclick="SophiaSpeech.toggleTrackPlay()">
+        <i data-lucide="play"></i>
+      </button>
+      <button type="button" class="dock-btn" onclick="SophiaSpeech.seekTrack(3)" title="Tua tới 3s">+3s</button>
+      <input type="range" class="dock-range" id="dock-seek" min="0" max="100" value="0" oninput="SophiaSpeech.scrubTrack(this.value)" />
+      <span class="dock-time" id="dock-time">0:00 / 0:00</span>
+      <select class="dock-speed" id="dock-speed" onchange="SophiaSpeech.setTrackSpeed(this.value)" title="Tốc độ phát">
+        <option value="0.75">0.75x</option>
+        <option value="0.9">0.9x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.15">1.15x</option>
+      </select>
+      <button type="button" class="dock-btn" id="dock-loop-btn" onclick="SophiaSpeech.toggleTrackLoop()" title="Lặp lại Track">
+        <i data-lucide="repeat"></i>
+      </button>
+      <button type="button" class="dock-btn" onclick="SophiaSpeech.closeDock()" title="Đóng trình phát">
+        <i data-lucide="x"></i>
+      </button>
     </div>
   </div>
 
-  <!-- Global "Bí từ?" Rescue & Live Dictionary Drawer -->
+  <!-- Rescue Drawer ("Bí từ?" + Live Dictionary) -->
   <div class="drawer-backdrop" id="rescue-backdrop" onclick="SophiaApp.closeRescueDrawer()" style="display:none;"></div>
   <aside class="rescue-drawer" id="rescue-drawer" aria-hidden="true">
     <div class="drawer-header">
       <div>
-        <span class="badge-coral">Chống đứng hình</span>
-        <h2>Trợ Lý Thoát "Bí Từ" Tức Thì</h2>
+        <div class="eyebrow">Cứu nguy giao tiếp</div>
+        <h2>Trợ lý Thoát "Bí từ" &amp; Từ điển mở</h2>
       </div>
-      <button type="button" class="icon-close-btn" onclick="SophiaApp.closeRescueDrawer()" aria-label="Đóng">
+      <button type="button" class="icon-btn" onclick="SophiaApp.closeRescueDrawer()" aria-label="Đóng">
         <i data-lucide="x"></i>
       </button>
     </div>
-
     <div class="drawer-body">
-      <div class="drawer-search-box">
-        <label class="tiny-label" for="drawer-quick-lookup">Tra nhanh ý tiếng Việt hoặc từ tiếng Anh (Free Dictionary + Datamuse + MyMemory)</label>
-        <div class="input-row">
-          <input type="text" id="drawer-quick-lookup" placeholder="VD: bí từ, thư giãn, hectic, overwhelm..." onkeydown="if(event.key==='Enter') SophiaApp.runQuickRescueLookup()" />
-          <button type="button" class="btn-primary" onclick="SophiaApp.runQuickRescueLookup()">Tra ngay</button>
-        </div>
-        <div id="drawer-lookup-result" class="drawer-lookup-result"></div>
+      <label class="field-label" for="drawer-quick-lookup">Tra nhanh tiếng Việt hoặc tiếng Anh</label>
+      <div class="input-row">
+        <input type="text" id="drawer-quick-lookup" placeholder="VD: awkward, lịch sự, stuff, delay..." onkeydown="if(event.key==='Enter') SophiaApp.runQuickRescueLookup()" />
+        <button type="button" class="btn-primary" onclick="SophiaApp.runQuickRescueLookup()">Tra</button>
       </div>
-
+      <div id="drawer-lookup-result" style="margin-top:0.75rem;"></div>
       <div id="drawer-rescue-phrases"></div>
     </div>
   </aside>
 
-  <!-- Toast Notification -->
   <div class="toast-container" id="toast-container"></div>
 
-  <!-- Data Scripts -->
-  <script src="data/roadmap.js"></script>
-  <script src="data/shadowing.js"></script>
-  <script src="data/topics_chunks.js"></script>
-  <script src="data/sentence_lab.js"></script>
-  <script src="data/speaking_reflex.js"></script>
+  <!-- Collins A2 Data -->
+  <script src="data/collins_meta.js"></script>
+  <script src="data/collins_units_1_10.js"></script>
+  <script src="data/collins_units_11_20.js"></script>
 
   <!-- Core Engines -->
   <script src="js/store.js"></script>
   <script src="js/speech_engine.js"></script>
   <script src="js/open_apis.js"></script>
 
-  <!-- 7 Interactive Studios -->
-  <script src="js/ui_roadmap.js"></script>
+  <!-- 5 Streamlined Studio Views -->
+  <script src="js/ui_unit.js"></script>
   <script src="js/ui_shadowing.js"></script>
   <script src="js/ui_chunks.js"></script>
-  <script src="js/ui_sentences.js"></script>
-  <script src="js/ui_speaking.js"></script>
   <script src="js/ui_reflex.js"></script>
   <script src="js/ui_coaching.js"></script>
 
-  <!-- App Bootstrapper -->
   <script src="js/app.js"></script>
 </body>
 </html>

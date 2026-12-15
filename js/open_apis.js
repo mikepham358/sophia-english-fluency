@@ -56,7 +56,7 @@ window.SophiaOpenAPIs = {
     const cleanEn = targetEn.toLowerCase();
     const primaryWord = cleanEn.split(/\s+/)[0];
 
-    const [dictRes, synRes, adjRes, nextWordRes, trgRes, viRes] = await Promise.allSettled([
+    const [dictRes, synRes, adjRes, nextWordRes, trgRes, gtxRes, viRes] = await Promise.allSettled([
       this.fetchWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanEn)}`)
         .then((r) => (r.ok ? r.json() : null)),
       this.fetchWithTimeout(`https://api.datamuse.com/words?rel_syn=${encodeURIComponent(primaryWord)}&max=8`)
@@ -67,6 +67,11 @@ window.SophiaOpenAPIs = {
         .then((r) => (r.ok ? r.json() : [])),
       this.fetchWithTimeout(`https://api.datamuse.com/words?rel_trg=${encodeURIComponent(primaryWord)}&max=8`)
         .then((r) => (r.ok ? r.json() : [])),
+      viOriginal
+        ? Promise.resolve(null)
+        : this.fetchWithTimeout(
+            `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&dt=bd&q=${encodeURIComponent(targetEn)}`
+          ).then((r) => (r.ok ? r.json() : null)),
       viOriginal
         ? Promise.resolve(null)
         : this.fetchWithTimeout(
@@ -99,6 +104,9 @@ window.SophiaOpenAPIs = {
     }
 
     let viGloss = viOriginal;
+    if (!viGloss && gtxRes.status === 'fulfilled' && Array.isArray(gtxRes.value)) {
+      viGloss = (gtxRes.value[0]?.[0]?.[0] || '').trim();
+    }
     if (!viGloss && viRes.status === 'fulfilled' && viRes.value) {
       viGloss = (viRes.value.responseData?.translatedText || '').trim();
     }
@@ -235,6 +243,16 @@ window.SophiaOpenAPIs = {
         saidMatch: (m) => m[0],
         better: () => "I'm pretty busy / I'm usually wiped out",
         why: 'Kiểm tra đừng quên động từ "to be" (am/is/are) trước tính từ khi nói nhanh!'
+      },
+      {
+        regex: /\b(yesterday|last\s+(?:night|week|month|year)|ago)\b[^.!?]{0,35}\b(go|come|see|buy|make|eat|meet|have|do)\b/i,
+        category: 'Grammar',
+        saidMatch: (m) => m[0],
+        better: (m) => {
+          const pastMap = { go: 'went', come: 'came', see: 'saw', buy: 'bought', make: 'made', eat: 'ate', meet: 'met', have: 'had', do: 'did' };
+          return `Dùng thì Quá khứ đơn (${pastMap[m[2].toLowerCase()] || m[2] + 'ed'}) với "${m[1]}"`;
+        },
+        why: 'Khi có dấu hiệu quá khứ ("yesterday", "last week", "ago"), nhớ chia động từ sang V2/V-ed!'
       }
     ];
 
