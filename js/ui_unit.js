@@ -208,6 +208,9 @@ window.SophiaViews.unit = {
           <button type="button" class="btn-outline" onclick="SophiaSpeech.speak(document.getElementById('unit-free-sent').value)">
             <i data-lucide="volume-2"></i> Đọc to câu này
           </button>
+          <button type="button" class="btn-emerald" onclick="SophiaViews.unit.saveToStructureNotebook(${unit.id})">
+            <i data-lucide="bookmark-plus"></i> Lưu Ngăn Cấu trúc
+          </button>
         </div>
         ${this.renderFreeSentenceResult()}
       </section>
@@ -373,6 +376,9 @@ window.SophiaViews.unit = {
           <button type="button" class="btn-primary btn-sm" id="btn-unit-gs-rec" onclick="SophiaViews.unit.toggleQuickRecord()">
             <i data-lucide="mic"></i> Thu âm thử trả lời
           </button>
+          <button type="button" class="btn-emerald btn-sm" onclick="SophiaViews.unit.saveGetSpeakingToReflex(${unit.id})">
+            <i data-lucide="bookmark-plus"></i> Lưu vào Ngăn Phản xạ
+          </button>
           ${this.lastRecUrl ? `<audio controls src="${this.lastRecUrl}" style="height:32px;"></audio>` : ''}
         </div>
         <canvas id="unit-gs-wave" class="waveform-canvas" width="600" height="56" style="margin-top:0.65rem;display:${window.SophiaSpeech.isRecording ? 'block' : 'none'};"></canvas>
@@ -527,6 +533,38 @@ window.SophiaViews.unit = {
         onError: () => window.SophiaApp.showToast('Chưa cấp quyền micro hoặc trình duyệt không hỗ trợ ghi âm.')
       });
     }
+  },
+
+  saveToStructureNotebook(unitId) {
+    const ta = document.getElementById('unit-free-sent');
+    const txt = (ta?.value || '').trim();
+    if (!txt) {
+      window.SophiaApp.showToast('Hãy gõ một câu tự đặt trước khi lưu vào Ngăn Cấu trúc nhé.');
+      return;
+    }
+    const u = this.getActiveUnit();
+    window.SophiaStore.addNotebookEntry('structures', {
+      unitId,
+      frame: `Mẫu tự đặt Unit ${unitId}: ${u.title}`,
+      usageVi: u.viTitle,
+      example: '',
+      mySentence: txt
+    });
+    window.SophiaApp.showToast('Đã lưu vào Sổ tay → Ngăn 2 (Cấu trúc câu) (+10 XP)!');
+  },
+
+  saveGetSpeakingToReflex(unitId) {
+    const u = this.getActiveUnit();
+    const firstTurn = u.getSpeaking?.turns?.[0];
+    if (!firstTurn) return;
+    window.SophiaStore.addNotebookEntry('reflex', {
+      unitId,
+      situation: `Unit ${unitId} (${u.title}): ${firstTurn.cdLine}`,
+      opener3s: firstTurn.suggested,
+      rescuePhrase: u.keyChunks?.[0]?.phrase || '',
+      confidence: 1
+    });
+    window.SophiaApp.showToast('Đã lưu tình huống vào Sổ tay → Ngăn 4 (Phản xạ 3s) (+10 XP)!');
   },
 
   toggleCanDo(unitId, idx) {

@@ -102,6 +102,9 @@ window.SophiaViews.chunks = {
                         <button type="button" class="icon-btn" onclick="SophiaSpeech.speak('${this.escapeJs(c.phrase)}')" title="Nghe phát âm">
                           <i data-lucide="volume-2"></i>
                         </button>
+                        <button type="button" class="icon-btn" onclick="SophiaViews.chunks.saveUnitChunkToNotebook('${this.escapeJs(c.phrase)}','${this.escapeJs(c.vi)}','${this.escapeJs(c.ipa)}',${c.unitNum},'${this.escapeJs(c.unitTitle)}')" title="Lưu vào Sổ tay Ngăn 1">
+                          <i data-lucide="bookmark-plus"></i>
+                        </button>
                         <button type="button" class="btn-outline btn-sm ${mastered ? 'active' : ''}" onclick="SophiaViews.chunks.toggleMastered('${c.key}')">
                           ${mastered ? '✓ Thuộc' : 'Ghi nhớ'}
                         </button>
@@ -286,6 +289,11 @@ window.SophiaViews.chunks = {
     if (!this.dictResult) return;
     if (this.dictResult.audioUrl) new Audio(this.dictResult.audioUrl).play().catch(() => window.SophiaSpeech.speak(this.dictResult.word));
     else window.SophiaSpeech.speak(this.dictResult.word);
+  },
+
+  saveUnitChunkToNotebook(phrase, vi, ipa, unitNum, unitTitle) {
+    const ok = window.SophiaStore.saveCustomChunk(phrase, vi, ipa, `Unit ${unitNum}: ${unitTitle}`, unitNum);
+    window.SophiaApp.showToast(ok ? `Đã lưu "${phrase}" vào Sổ tay Ngăn 1 (+8 XP)!` : `"${phrase}" đã có trong Sổ tay.`);
   },
 
   saveDictWord() {

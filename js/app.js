@@ -227,14 +227,22 @@ window.SophiaApp = {
     }
   },
 
+  openNotebook(tab = 'vocab') {
+    window.SophiaStore.state.activeNotebookTab = tab;
+    window.SophiaStore.save();
+    this.navigate('notebook');
+  },
+
   refreshHeaderStats() {
     const s = window.SophiaStore.state;
     if (!s) return;
     const cando = window.SophiaStore.getTotalCanDoStats();
     const cdEl = document.getElementById('stat-cando');
     const xpEl = document.getElementById('stat-xp');
+    const nbBadge = document.getElementById('nb-total-badge');
     if (cdEl) cdEl.textContent = `${cando.checked}/${cando.total}`;
     if (xpEl) xpEl.textContent = `${s.xp || 0} XP`;
+    if (nbBadge) nbBadge.textContent = String(window.SophiaStore.getNotebookCounts().total);
   },
 
   refreshIcons() {

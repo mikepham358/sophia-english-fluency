@@ -58,6 +58,9 @@ window.SophiaViews.reflex = {
             <button type="button" class="btn-outline" onclick="SophiaApp.selectUnit(${card.unitId})">
               Mở Unit ${card.unitId}
             </button>
+            <button type="button" class="btn-outline" onclick="SophiaViews.reflex.saveReflexToNotebook()">
+              <i data-lucide="bookmark-plus"></i> Lưu Ngăn Phản xạ
+            </button>
           </div>
 
           <div class="conv-block" style="background:var(--surface-muted);">
@@ -175,6 +178,22 @@ window.SophiaViews.reflex = {
     window.SophiaStore.addXP(12);
     this.render(document.getElementById('main-content'));
     window.SophiaApp.refreshIcons();
+  },
+
+  saveReflexToNotebook() {
+    const deck = this.buildDeck();
+    const card = deck[this.idx % deck.length];
+    if (!card) return;
+    const ta = document.getElementById('rx-input');
+    const customOpener = (ta?.value || '').trim();
+    window.SophiaStore.addNotebookEntry('reflex', {
+      unitId: card.unitId,
+      situation: `Unit ${card.unitId}: ${card.prompt}`,
+      opener3s: customOpener || card.suggested,
+      rescuePhrase: card.chunks?.[0] || '',
+      confidence: 1
+    });
+    window.SophiaApp.showToast('Đã lưu tình huống vào Sổ tay → Ngăn 4 (Phản xạ 3s) (+10 XP)!');
   },
 
   saveErr(cat, said, better, why) {
